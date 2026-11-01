@@ -1,27 +1,86 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · Lastwell</title>
   <meta name="description" content="How Lastwell handles your information.">
+  <meta name="theme-color" content="#056149">
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Site Custom Styling -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><a href="./">Lastwell</a></header>
-  <main>
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header Navigation -->
+  <header class="sticky-top navbar-lastwell">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Main Navigation">
+      <div class="container">
+        <a class="navbar-brand" href="./" aria-label="Lastwell Home">
+          <img src="images/logo.png" alt="Lastwell Logo" class="brand-icon" width="34" height="34">
+          <span>Lastwell</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-last">
+          <!-- Dark / Light Mode Toggle -->
+          <button type="button" class="btn btn-theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle theme">
+            <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+          </button>
+
+          <a href="./#estimator" class="btn btn-sm btn-primary rounded-pill px-3 py-2 fw-semibold d-none d-sm-inline-flex align-items-center gap-1">
+            <span>Try Estimator</span>
+            <i class="bi bi-arrow-right-short fs-5" aria-hidden="true"></i>
+          </a>
+
+          <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="./#questions">The 3 Questions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./#estimator">Interactive Estimator</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="privacy.html" aria-current="page">Privacy Policy</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="terms.html">Terms of Use</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Legal Content -->
+  <main id="main-content" class="legal-container">
     <h1>Privacy Policy</h1>
-    <p class="updated">Effective October 30, 2026</p>
+    <p class="updated">Effective November 1, 2026</p>
 
     <div class="summary">
       <p><strong>In short:</strong> your financial plans stay on your device. Lastwell has no accounts, no ads, no analytics and no tracking. We never see your plans. The only information that leaves your device is what's needed to sell and verify Lastwell Pro, and it isn't linked to your name.</p>
     </div>
 
-    <p>This policy explains how the Lastwell app ("Lastwell", "the app") handles information. Lastwell is made by Paksys Software LLC, North Brunswick, New Jersey, USA ("we", "us").</p>
+    <p>This policy explains how the Lastwell mobile app ("Lastwell", "the app") and our website, lastwell.app, handle information. Lastwell is made by Paksys Software LLC, 28 Spring St. Unit 669, Princeton, NJ 08542, USA ("we", "us"), which is the controller of the personal information described here.</p>
 
     <h2>Your plans stay on your device</h2>
     <p>Everything you enter (ages, savings, income, spending, returns and your saved plans) and your settings are stored only in the app's private storage on your device. Your device's built-in encryption protects that storage. Lastwell does all of its calculations on your device. We have no servers that receive or store your plans, and we can't see them.</p>
-    <p>If you turn on the app lock, your device handles Face ID, Touch ID, fingerprint or passcode checks. Lastwell only learns whether the check succeeded and never receives your biometric data.</p>
+    <p>If you turn on the app lock, your device handles Face ID, Touch ID, fingerprint or passcode checks. Lastwell only learns whether the check succeeded. We do not capture, collect, store, possess or have access to your biometric identifiers or biometric data.</p>
 
     <h2>Things you choose to share</h2>
     <p>Lastwell sends information off your device only when you ask it to:</p>
@@ -49,28 +108,63 @@
       <li>We don't sell or share your personal information, and we don't use it for advertising.</li>
     </ul>
 
+    <h2>Our website</h2>
+    <p>lastwell.app doesn't use cookies, analytics, tracking or marketing pixels. It's hosted on GitHub Pages, and like any web host, GitHub may record technical details of each visit, such as your IP address and browser type, for security and to run the service. The site also loads its styling and icons from the jsDelivr content network, which may record the same technical details, and it saves your light or dark theme choice in your browser. That choice never leaves your device.</p>
+
     <h2>Keeping and deleting information</h2>
-    <p>You can delete everything Lastwell stored on your device at any time with Settings → Your data → Erase all my data, or by deleting the app. Backups you saved elsewhere stay where you put them.</p>
+    <p>You can delete everything Lastwell stored on your device at any time with Settings &rarr; Your data &rarr; Erase all my data, or by deleting the app. Backups you saved elsewhere stay where you put them.</p>
     <p>Purchase records are kept by Apple or Google and by RevenueCat for as long as needed to provide Pro and to meet legal, tax and accounting requirements. To ask us to delete the purchase records RevenueCat holds for you, email us (see below). Because we don't know who you are, we may ask for a store receipt or order number to find them.</p>
 
     <h2>Your rights</h2>
     <p>Depending on where you live (for example, in the EU, the UK or California), you may have rights to access, correct, delete or object to the processing of personal information about you. Since your plans never leave your device, you already control them fully. For anything we or our service providers hold, email us and we'll respond within the time the law requires. You may also complain to your local data protection authority.</p>
-    <p>Our service providers may process information in the United States.</p>
+    <p>If you're in the EU, the UK or a similar jurisdiction, we process purchase information because it's needed to provide the Lastwell Pro you bought (performance of a contract, GDPR Article 6(1)(b)) and to meet legal, tax and accounting obligations (Article 6(1)(c)).</p>
+    <p>RevenueCat processes this information as our processor, and may do so in the United States. Those transfers rely on the European Commission's Standard Contractual Clauses and, for UK data, the UK Addendum to them.</p>
 
     <h2>Children</h2>
-    <p>Lastwell is meant for adults planning their finances. It isn't directed to children under 13 (or under 16 where local law sets a higher age), and we don't knowingly collect their information.</p>
+    <p>Lastwell is meant for adults planning their finances. It isn't directed to anyone under 18, and we don't knowingly collect information from children.</p>
 
     <h2>Changes to this policy</h2>
     <p>If we change this policy, we'll post the new version here with a new effective date. If a change is significant, we'll also give notice where the law requires it.</p>
 
     <h2>Contact</h2>
-    <p>Paksys Software LLC, North Brunswick, New Jersey, USA<br>
+    <p>Paksys Software LLC, 28 Spring St. Unit 669, Princeton, NJ 08542, USA<br>
     <a href="mailto:support@lastwell.app">support@lastwell.app</a></p>
   </main>
-  <footer>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    <p>© 2026 Paksys Software LLC</p>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-5 text-center text-md-start">
+          <a href="./" class="navbar-brand d-inline-flex mb-2" aria-label="Lastwell Home">
+            <img src="images/logo.png" alt="Lastwell Logo" class="brand-icon" width="28" height="28" style="width: 28px; height: 28px;">
+            <span class="fw-bold">Lastwell</span>
+          </a>
+          <p class="small text-muted mb-0">
+            Private, on-device retirement planning for iPhone and Android.
+          </p>
+        </div>
+
+        <div class="col-md-7 text-center text-md-end">
+          <ul class="list-inline mb-2">
+            <li class="list-inline-item me-3"><a href="./">Home</a></li>
+            <li class="list-inline-item me-3"><a href="./#questions">Features</a></li>
+            <li class="list-inline-item me-3"><a href="./#estimator">Estimator</a></li>
+            <li class="list-inline-item me-3"><a href="privacy.html" class="fw-semibold">Privacy Policy</a></li>
+            <li class="list-inline-item me-3"><a href="terms.html">Terms of Use</a></li>
+            <li class="list-inline-item"><a href="mailto:support@lastwell.app">Support</a></li>
+          </ul>
+          <p class="small text-muted mb-0">
+            &copy; 2026 Paksys Software LLC &middot; All calculations are informational estimates and do not constitute financial advice.
+          </p>
+        </div>
+      </div>
+    </div>
   </footer>
+
+  <!-- Bootstrap 5.3 Bundle JS via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Site Interaction Script -->
+  <script src="script.js"></script>
 </body>
 </html>

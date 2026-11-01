@@ -1,24 +1,725 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lastwell</title>
-  <meta name="description" content="Lastwell: a private retirement planner that shows how long your money will last.">
+  <title>Lastwell · Private Retirement Planner</title>
+  <meta name="description" content="Lastwell is a private retirement planner for iPhone and Android. Estimate how long your savings will last, how much you can sustainably spend, and what you need to retire—100% on-device with no accounts or tracking.">
+  <meta name="keywords" content="retirement planning, retirement calculator, nest egg, safe withdrawal rate, portfolio longevity, financial independence, privacy, on-device calculator">
+  <meta name="theme-color" content="#056149">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lastwell.app/">
+  <meta property="og:title" content="Lastwell · Private Retirement Planner">
+  <meta property="og:description" content="How long will your money last? Estimate your portfolio longevity, sustainable spending, and retirement target—100% privately on your device.">
+  <meta property="og:image" content="https://lastwell.app/images/feature-graphic-1024x500.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://lastwell.app/">
+  <meta name="twitter:title" content="Lastwell · Private Retirement Planner">
+  <meta name="twitter:description" content="How long will your money last? Estimate your portfolio longevity, sustainable spending, and retirement target—100% privately on your device.">
+  <meta name="twitter:image" content="https://lastwell.app/images/feature-graphic-1024x500.png">
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Site Custom Styling -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><a href="./">Lastwell</a></header>
-  <main>
-    <h1>How long will your money last?</h1>
-    <p>Lastwell is a retirement planner for iPhone and Android. It shows how long your savings will last, how much you can spend, and what you need to save. Your plan stays on your phone: no accounts, no tracking.</p>
-    <p>Coming soon to the App Store and Google Play.</p>
+  <!-- Accessible Skip to Content Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header Navigation -->
+  <header class="sticky-top navbar-lastwell">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Main Navigation">
+      <div class="container">
+        <a class="navbar-brand" href="./" aria-label="Lastwell Home">
+          <img src="images/logo.png" alt="Lastwell Logo" class="brand-icon" width="34" height="34">
+          <span>Lastwell</span>
+        </a>
+        
+        <div class="d-flex align-items-center gap-2 order-lg-last">
+          <!-- Dark / Light Mode Toggle -->
+          <button type="button" class="btn btn-theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle theme">
+            <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+          </button>
+
+          <a href="#estimator" class="btn btn-sm btn-primary rounded-pill px-3 py-2 fw-semibold d-none d-sm-inline-flex align-items-center gap-1">
+            <span>Try Estimator</span>
+            <i class="bi bi-arrow-right-short fs-5" aria-hidden="true"></i>
+          </a>
+
+          <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="#questions">The 3 Questions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#estimator">Interactive Estimator</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#privacy">Privacy First</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#faq">FAQ</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="main-content">
+    
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 text-center text-lg-start">
+            <div class="hero-pill mb-3">
+              <i class="bi bi-shield-check text-success" aria-hidden="true"></i>
+              <span>100% Private · On-Device Financial Planning</span>
+            </div>
+
+            <h1 id="hero-heading" class="hero-title">
+              How long will your <span class="text-brand-gradient">money last?</span>
+            </h1>
+
+            <p class="hero-lead">
+              Lastwell is a modern retirement planner for iPhone and Android. Find out how long your savings will last, how much you can spend, and what you need to retire. Your financial plans stay strictly on your phone: <strong>no accounts, no tracking, no ads.</strong>
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mb-4">
+              <a href="#estimator" class="btn btn-primary btn-lg rounded-pill px-4 py-3 fw-semibold shadow-sm d-inline-flex align-items-center gap-2">
+                <i class="bi bi-calculator" aria-hidden="true"></i>
+                <span>Open Quick Estimator</span>
+              </a>
+              <a href="#questions" class="btn btn-outline-secondary btn-lg rounded-pill px-4 py-3 fw-semibold d-inline-flex align-items-center gap-2">
+                <span>Explore Features</span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-center justify-content-lg-start gap-4 pt-2 text-muted small">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                <span>No Bank Linking</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                <span>Zero Account Signup</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                <span>Works Offline</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <figure class="hero-graphic-wrapper mb-0" aria-label="Lastwell App Preview Graphic">
+              <img 
+                src="images/feature-graphic-1024x500.png" 
+                alt="Lastwell preview banner displaying logo and tagline: How long will your money last? Private retirement planning. No account needed." 
+                class="hero-graphic-img"
+                width="1024" 
+                height="500"
+                loading="eager"
+              >
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The 3 Core Questions Section -->
+    <section id="questions" class="py-5" aria-labelledby="questions-heading">
+      <div class="container py-lg-4">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <span class="badge-pill-soft mb-2">Clarity &amp; Peace of Mind</span>
+          <h2 id="questions-heading" class="display-6 fw-bold">The Three Vital Retirement Questions</h2>
+          <p class="text-muted fs-5">
+            Retirement planning doesn't need to be overwhelming. Lastwell transforms complex actuarial math into clear, actionable answers.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Question 1 -->
+          <div class="col-md-4">
+            <article class="lw-card p-4">
+              <div class="lw-icon-box">
+                <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+              </div>
+              <h3 class="h4 fw-bold mb-3">1. How Long Will It Last?</h3>
+              <p class="text-muted mb-4">
+                Calculate your portfolio runway in years and months. Project exactly what age your savings will support you under various inflation, investment return, and spending scenarios.
+              </p>
+              <ul class="list-unstyled d-flex flex-column gap-2 text-muted small mt-auto">
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check2 text-success mt-1" aria-hidden="true"></i>
+                  <span>Compound investment growth &amp; inflation modeling</span>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check2 text-success mt-1" aria-hidden="true"></i>
+                  <span>Factor in Social Security &amp; pensions</span>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check2 text-success mt-1" aria-hidden="true"></i>
+                  <span>Visual depletion milestones and timeline</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="col-md-4">
+            <article class="lw-card p-4">
+              <div class="lw-icon-box">
+                <i class="bi bi-cash-stack" aria-hidden="true"></i>
+              </div>
+              <h3 class="h4 fw-bold mb-3">2. How Much Can You Spend?</h3>
+              <p class="text-muted mb-4">
+                Determine your sustainable monthly and annual withdrawal budget without the fear of running out. Balance current lifestyle enjoyment with long-term safety.
+              </p>
+              <ul class="list-unstyled d-flex flex-column gap-2 text-muted small mt-auto">
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check2 text-success mt-1" aria-hidden="true"></i>
+                  <span>Dynamic sustainable withdrawal calculations</span>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check2 text-success mt-1" aria-hidden="true"></i>
+                  <span>Custom retirement horizons (20 to 50+ years)</span>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check2 text-success mt-1" aria-hidden="true"></i>
+                  <span>Combine savings drawdowns with guaranteed income</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="col-md-4">
+            <article class="lw-card p-4">
+              <div class="lw-icon-box">
+                <i class="bi bi-bullseye" aria-hidden="true"></i>
+              </div>
+              <h3 class="h4 fw-bold mb-3">3. How Much Do You Need?</h3>
+              <p class="text-muted mb-4">
+                Find your personalized "Freedom Number". Know exactly what nest egg target is needed to fund your desired future lifestyle and bridge any shortfall.
+              </p>
+              <ul class="list-unstyled d-flex flex-column gap-2 text-muted small mt-auto">
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check2 text-success mt-1" aria-hidden="true"></i>
+                  <span>Target retirement nest egg goal setting</span>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check2 text-success mt-1" aria-hidden="true"></i>
+                  <span>Comparison with the traditional 4% rule</span>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check2 text-success mt-1" aria-hidden="true"></i>
+                  <span>Gap analysis to guide current monthly contributions</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Retirement Estimator Section -->
+    <section id="estimator" class="py-5 bg-body-tertiary" aria-labelledby="estimator-heading">
+      <div class="container py-lg-4">
+        <div class="text-center max-w-2xl mx-auto mb-4">
+          <span class="badge-pill-soft mb-2">Instant Web Simulator</span>
+          <h2 id="estimator-heading" class="display-6 fw-bold">Interactive Retirement Estimator</h2>
+          <p class="text-muted fs-5">
+            Test your numbers in real-time. Adjust the sliders below to explore your estimated runway, sustainable spending, or target nest egg.
+          </p>
+        </div>
+
+        <!-- Presets Bar -->
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-4">
+          <span class="small fw-semibold text-muted me-1">Quick Scenarios:</span>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-preset="traditional">Traditional (Age 65, $650k)</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-preset="fire">FIRE / Early (Age 45, $1.2M)</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-preset="conservative">Conservative ($400k, Modest)</button>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="estimator-card" id="retirement-calculator">
+              
+              <!-- Tabs Navigation -->
+              <ul class="nav nav-tabs estimator-nav-tabs px-3 pt-2" id="estimatorTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="tab-longevity-tab" data-bs-toggle="tab" data-bs-target="#tab-longevity" type="button" role="tab" aria-controls="tab-longevity" aria-selected="true">
+                    <i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>
+                    1. How Long Will It Last?
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="tab-spending-tab" data-bs-toggle="tab" data-bs-target="#tab-spending" type="button" role="tab" aria-controls="tab-spending" aria-selected="false">
+                    <i class="bi bi-cash-stack me-1" aria-hidden="true"></i>
+                    2. How Much Can I Spend?
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="tab-target-tab" data-bs-toggle="tab" data-bs-target="#tab-target" type="button" role="tab" aria-controls="tab-target" aria-selected="false">
+                    <i class="bi bi-bullseye me-1" aria-hidden="true"></i>
+                    3. How Much Do I Need?
+                  </button>
+                </li>
+              </ul>
+
+              <!-- Tabs Content -->
+              <div class="tab-content p-4 p-md-5" id="estimatorTabContent">
+                
+                <!-- TAB 1: Longevity -->
+                <div class="tab-pane fade show active" id="tab-longevity" role="tabpanel" aria-labelledby="tab-longevity-tab" tabindex="0">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-md-7">
+                      <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <label for="m1-savings" class="form-label fw-semibold mb-0">Total Retirement Savings ($)</label>
+                          <span class="small text-muted">Current Portfolio</span>
+                        </div>
+                        <input type="number" class="form-control mb-2" id="m1-savings" value="500000" min="0" max="10000000" step="10000" aria-label="Total Retirement Savings in dollars">
+                        <input type="range" class="form-range" id="m1-savings-slider" value="500000" min="0" max="3000000" step="10000" aria-label="Retirement Savings Slider">
+                      </div>
+
+                      <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <label for="m1-spending" class="form-label fw-semibold mb-0">Desired Monthly Spending ($)</label>
+                          <span class="small text-muted">Total Monthly Outflow</span>
+                        </div>
+                        <input type="number" class="form-control mb-2" id="m1-spending" value="3500" min="500" max="50000" step="100" aria-label="Desired Monthly Spending in dollars">
+                        <input type="range" class="form-range" id="m1-spending-slider" value="3500" min="1000" max="15000" step="100" aria-label="Desired Monthly Spending Slider">
+                      </div>
+
+                      <div class="row g-3">
+                        <div class="col-sm-4">
+                          <label for="m1-income" class="form-label fw-semibold small mb-1">Other Income ($/mo)</label>
+                          <input type="number" class="form-control form-control-sm" id="m1-income" value="1000" min="0" step="50" title="Social Security or Pension" aria-label="Other Guaranteed Monthly Income in dollars">
+                        </div>
+                        <div class="col-sm-4">
+                          <label for="m1-return" class="form-label fw-semibold small mb-1">Net Return (%)</label>
+                          <input type="number" class="form-control form-control-sm" id="m1-return" value="5.0" min="0" max="15" step="0.1" title="Estimated Annual Return after inflation" aria-label="Estimated Net Annual Return percentage">
+                        </div>
+                        <div class="col-sm-4">
+                          <label for="m1-age" class="form-label fw-semibold small mb-1">Current/Retire Age</label>
+                          <input type="number" class="form-control form-control-sm" id="m1-age" value="65" min="20" max="100" step="1" title="Age at retirement" aria-label="Retirement Age">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-5">
+                      <div class="result-stat-box" aria-live="polite">
+                        <span class="text-uppercase text-muted small fw-bold tracking-wider d-block mb-1">Estimated Savings Runway</span>
+                        <div class="result-stat-number mb-1" id="m1-output-years">--</div>
+                        <div class="fw-semibold text-body mb-3" id="m1-output-age">Calculating...</div>
+                        
+                        <div class="progress mb-3" style="height: 10px;" role="progressbar" aria-label="Retirement runway relative to 35-year benchmark">
+                          <div class="progress-bar bg-success" id="m1-progress-bar" style="width: 70%"></div>
+                        </div>
+
+                        <p class="small text-muted mb-0" id="m1-output-note">
+                          Net monthly withdrawal estimate.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 2: Spending -->
+                <div class="tab-pane fade" id="tab-spending" role="tabpanel" aria-labelledby="tab-spending-tab" tabindex="0">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-md-7">
+                      <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <label for="m2-savings" class="form-label fw-semibold mb-0">Total Retirement Savings ($)</label>
+                          <span class="small text-muted">Available Nest Egg</span>
+                        </div>
+                        <input type="number" class="form-control mb-2" id="m2-savings" value="600000" min="0" max="10000000" step="10000" aria-label="Total Retirement Savings in dollars">
+                        <input type="range" class="form-range" id="m2-savings-slider" value="600000" min="0" max="3000000" step="10000" aria-label="Retirement Savings Slider">
+                      </div>
+
+                      <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <label for="m2-years" class="form-label fw-semibold mb-0">Retirement Horizon (Years)</label>
+                          <span class="small text-muted">Years to fund</span>
+                        </div>
+                        <input type="number" class="form-control mb-2" id="m2-years" value="30" min="5" max="60" step="1" aria-label="Retirement Horizon in years">
+                        <input type="range" class="form-range" id="m2-years-slider" value="30" min="10" max="50" step="1" aria-label="Retirement Horizon Slider">
+                      </div>
+
+                      <div class="row g-3">
+                        <div class="col-sm-6">
+                          <label for="m2-income" class="form-label fw-semibold small mb-1">Other Income ($/mo)</label>
+                          <input type="number" class="form-control form-control-sm" id="m2-income" value="1200" min="0" step="50" aria-label="Other Guaranteed Income per month">
+                        </div>
+                        <div class="col-sm-6">
+                          <label for="m2-return" class="form-label fw-semibold small mb-1">Net Return (%)</label>
+                          <input type="number" class="form-control form-control-sm" id="m2-return" value="5.0" min="0" max="15" step="0.1" aria-label="Net Return Percentage">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-5">
+                      <div class="result-stat-box" aria-live="polite">
+                        <span class="text-uppercase text-muted small fw-bold tracking-wider d-block mb-1">Sustainable Monthly Spending</span>
+                        <div class="result-stat-number mb-1" id="m2-output-monthly">--</div>
+                        <div class="fw-semibold text-body mb-3" id="m2-output-annual">--</div>
+                        <p class="small text-muted mb-0" id="m2-output-breakdown">
+                          Calculated based on sustainable amortization across your chosen timeframe.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 3: Target Nest Egg -->
+                <div class="tab-pane fade" id="tab-target" role="tabpanel" aria-labelledby="tab-target-tab" tabindex="0">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-md-7">
+                      <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <label for="m3-spending" class="form-label fw-semibold mb-0">Desired Monthly Spending ($)</label>
+                          <span class="small text-muted">Lifestyle Budget</span>
+                        </div>
+                        <input type="number" class="form-control mb-2" id="m3-spending" value="4500" min="500" max="50000" step="100" aria-label="Desired Monthly Spending in dollars">
+                        <input type="range" class="form-range" id="m3-spending-slider" value="4500" min="1000" max="15000" step="100" aria-label="Desired Monthly Spending Slider">
+                      </div>
+
+                      <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <label for="m3-years" class="form-label fw-semibold mb-0">Retirement Horizon (Years)</label>
+                          <span class="small text-muted">Longevity Target</span>
+                        </div>
+                        <input type="number" class="form-control mb-2" id="m3-years" value="30" min="5" max="60" step="1" aria-label="Retirement Horizon in years">
+                        <input type="range" class="form-range" id="m3-years-slider" value="30" min="10" max="50" step="1" aria-label="Retirement Horizon Slider">
+                      </div>
+
+                      <div class="row g-3">
+                        <div class="col-sm-6">
+                          <label for="m3-income" class="form-label fw-semibold small mb-1">Other Income ($/mo)</label>
+                          <input type="number" class="form-control form-control-sm" id="m3-income" value="1500" min="0" step="50" aria-label="Other Guaranteed Income per month">
+                        </div>
+                        <div class="col-sm-6">
+                          <label for="m3-return" class="form-label fw-semibold small mb-1">Net Return (%)</label>
+                          <input type="number" class="form-control form-control-sm" id="m3-return" value="5.0" min="0" max="15" step="0.1" aria-label="Net Return Percentage">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-5">
+                      <div class="result-stat-box" aria-live="polite">
+                        <span class="text-uppercase text-muted small fw-bold tracking-wider d-block mb-1">Target Savings Needed</span>
+                        <div class="result-stat-number mb-1" id="m3-output-target">--</div>
+                        <div class="fw-semibold text-body mb-3" id="m3-output-rule25">--</div>
+                        <p class="small text-muted mb-0" id="m3-output-note">
+                          The nest egg required to support your target lifestyle without early exhaustion.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Estimator Footer Note -->
+              <div class="p-3 px-4 border-top bg-body-tertiary small text-muted d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                <div>
+                  <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                  Simplified simulation for quick planning. The Lastwell mobile app runs comprehensive year-by-year models with dynamic milestones, taxes, and inflation adjustments.
+                </div>
+                <a href="#questions" class="text-decoration-none fw-semibold">Learn how Lastwell models plans &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Pillar Section -->
+    <section id="privacy" class="py-5" aria-labelledby="privacy-heading">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="badge-pill-soft mb-2">Our Fundamental Promise</span>
+            <h2 id="privacy-heading" class="display-6 fw-bold mb-3">Your Finances Are Nobody Else's Business</h2>
+            <p class="text-muted fs-5 mb-4">
+              Most financial apps ask you to link your bank credentials, store your intimate net worth on remote cloud servers, and monetize your data with targeted ads. <strong>Lastwell is built differently.</strong>
+            </p>
+
+            <div class="d-flex flex-column gap-3 mb-4">
+              <div class="d-flex gap-3">
+                <div class="fs-4 text-success"><i class="bi bi-phone-fill" aria-hidden="true"></i></div>
+                <div>
+                  <h3 class="h5 fw-bold mb-1">On-Device Calculations &amp; Storage</h3>
+                  <p class="text-muted mb-0 small">
+                    Every calculation happens on your phone's processor. Your savings, income, and milestones never touch our servers because we don't have servers that receive them.
+                  </p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3">
+                <div class="fs-4 text-success"><i class="bi bi-person-x-fill" aria-hidden="true"></i></div>
+                <div>
+                  <h3 class="h5 fw-bold mb-1">No Accounts &amp; Zero Tracking</h3>
+                  <p class="text-muted mb-0 small">
+                    No usernames, no passwords, no email registrations. No third-party ad networks, tracking pixels, or cross-app analytics.
+                  </p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3">
+                <div class="fs-4 text-success"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i></div>
+                <div>
+                  <h3 class="h5 fw-bold mb-1">Biometric Lock &amp; Encrypted Backups</h3>
+                  <p class="text-muted mb-0 small">
+                    Protect your plan with Face ID, Touch ID, or your device passcode. Backups (<code class="small">.lastwell</code> files) are encrypted on-device with your personal passphrase.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <a href="privacy.html" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
+              Read Our Full Privacy Policy
+            </a>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="comparison-table-wrapper">
+              <table class="table comparison-table" aria-label="Comparison between Typical Finance Apps and Lastwell">
+                <thead>
+                  <tr>
+                    <th scope="col" class="w-40">Feature</th>
+                    <th scope="col" class="w-30 text-muted">Typical Cloud Apps</th>
+                    <th scope="col" class="w-30 comparison-highlight text-success">Lastwell</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" class="fw-normal">Account Requirement</th>
+                    <td class="text-muted">Mandatory email &amp; login</td>
+                    <td class="comparison-highlight text-success fw-bold"><i class="bi bi-check2" aria-hidden="true"></i> None (Open &amp; plan)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-normal">Where Data is Kept</th>
+                    <td class="text-muted">Remote cloud databases</td>
+                    <td class="comparison-highlight text-success fw-bold"><i class="bi bi-check2" aria-hidden="true"></i> 100% on your device</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-normal">Bank Password Linking</th>
+                    <td class="text-muted">Often demanded</td>
+                    <td class="comparison-highlight text-success fw-bold"><i class="bi bi-check2" aria-hidden="true"></i> Never (Manual inputs)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-normal">Ads &amp; Cross-Site Tracking</th>
+                    <td class="text-muted">Common</td>
+                    <td class="comparison-highlight text-success fw-bold"><i class="bi bi-check2" aria-hidden="true"></i> Zero ads or trackers</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-normal">Offline Availability</th>
+                    <td class="text-muted">Requires internet</td>
+                    <td class="comparison-highlight text-success fw-bold"><i class="bi bi-check2" aria-hidden="true"></i> 100% offline capable</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-normal">Biometric Protection</th>
+                    <td class="text-muted">Varies</td>
+                    <td class="comparison-highlight text-success fw-bold"><i class="bi bi-check2" aria-hidden="true"></i> Face ID / Touch ID</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-5 bg-body-tertiary" aria-labelledby="faq-heading">
+      <div class="container py-lg-4">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <span class="badge-pill-soft mb-2">Got Questions?</span>
+          <h2 id="faq-heading" class="display-6 fw-bold">Frequently Asked Questions</h2>
+          <p class="text-muted fs-5">
+            Everything you need to know about Lastwell, privacy, and retirement simulations.
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="accordion accordion-lastwell" id="faqAccordion">
+              
+              <!-- Item 1 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingOne">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    How does Lastwell protect my financial data?
+                  </button>
+                </h3>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Lastwell operates entirely offline on your iPhone or Android device. Your financial plans, income amounts, and net worth never leave your device unless you explicitly choose to export or back them up. We run no database servers, hold no customer accounts, and include no third-party analytics SDKs.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingTwo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                    How does Lastwell calculate retirement longevity?
+                  </button>
+                </h3>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    The app simulates month-by-month cash flows, compounding investment growth while deducting living expenses and accounting for inflation. You can customize expected investment returns, life expectancies, and add multiple recurring income streams (such as Social Security or defined benefit pensions) that kick in at specific ages.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingThree">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                    Do I need to link my bank or brokerage account?
+                  </button>
+                </h3>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    No. You never need to connect bank accounts or share brokerage credentials. Lastwell uses simple, clean manual inputs that give you total control to test hypothetical scenarios without exposing sensitive credentials.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingFour">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                    Is Lastwell free, and what is Lastwell Pro?
+                  </button>
+                </h3>
+                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Lastwell is free to use with full essential retirement modeling. Lastwell Pro is an optional upgrade offering advanced capabilities such as unlimited saved plan scenarios, PDF report exports, CSV tables, and custom Freedom Cards. Pro is available either as a yearly subscription with a free trial or as a one-time lifetime purchase.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 5 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingFive">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                    When and where can I download Lastwell?
+                  </button>
+                </h3>
+                <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Lastwell is coming soon to both the Apple App Store for iOS and Google Play for Android. Keep an eye on <a href="https://lastwell.app">lastwell.app</a> for launch announcements.
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Availability / Call to Action Banner -->
+    <section class="py-5" aria-labelledby="cta-heading">
+      <div class="container py-lg-4">
+        <div class="p-5 rounded-4 text-center text-white" style="background: linear-gradient(135deg, #032b20 0%, #056149 100%); box-shadow: 0 20px 40px -10px rgba(3, 43, 32, 0.4);">
+          <div class="max-w-2xl mx-auto">
+            <img src="images/logo.png" alt="Lastwell Logo" class="brand-icon mb-3" width="56" height="56" style="width: 56px; height: 56px; border-radius: 14px;">
+            <h2 id="cta-heading" class="display-6 fw-bold mb-3 text-white">Retirement clarity is around the corner.</h2>
+            <p class="lead mb-4 text-white-50">
+              Lastwell is coming soon to the App Store and Google Play. Take control of your retirement trajectory with total privacy.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <div class="store-btn">
+                <i class="bi bi-apple fs-3" aria-hidden="true"></i>
+                <div class="text-start">
+                  <span class="store-btn-text-sm">Coming Soon to</span>
+                  <span class="store-btn-text-lg">App Store</span>
+                </div>
+              </div>
+
+              <div class="store-btn">
+                <i class="bi bi-google-play fs-3" aria-hidden="true"></i>
+                <div class="text-start">
+                  <span class="store-btn-text-sm">Coming Soon to</span>
+                  <span class="store-btn-text-lg">Google Play</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-2">
+              <span class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-25 px-3 py-2 rounded-pill small">
+                <i class="bi bi-bell-fill me-1 text-warning" aria-hidden="true"></i>
+                Have questions or feedback? Contact <a href="mailto:support@lastwell.app" class="text-white text-decoration-underline">support@lastwell.app</a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
-  <footer>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    <a href="mailto:support@lastwell.app">support@lastwell.app</a>
-    <p>© 2026 Paksys Software LLC</p>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-5 text-center text-md-start">
+          <a href="./" class="navbar-brand d-inline-flex mb-2" aria-label="Lastwell Home">
+            <img src="images/logo.png" alt="Lastwell Logo" class="brand-icon" width="28" height="28" style="width: 28px; height: 28px;">
+            <span class="fw-bold">Lastwell</span>
+          </a>
+          <p class="small text-muted mb-0">
+            Private, on-device retirement planning for iPhone and Android.
+          </p>
+        </div>
+
+        <div class="col-md-7 text-center text-md-end">
+          <ul class="list-inline mb-2">
+            <li class="list-inline-item me-3"><a href="./">Home</a></li>
+            <li class="list-inline-item me-3"><a href="#questions">Features</a></li>
+            <li class="list-inline-item me-3"><a href="#estimator">Estimator</a></li>
+            <li class="list-inline-item me-3"><a href="privacy.html">Privacy Policy</a></li>
+            <li class="list-inline-item me-3"><a href="terms.html">Terms of Use</a></li>
+            <li class="list-inline-item"><a href="mailto:support@lastwell.app">Support</a></li>
+          </ul>
+          <p class="small text-muted mb-0">
+            &copy; 2026 Paksys Software LLC &middot; All calculations are informational estimates and do not constitute financial advice.
+          </p>
+        </div>
+      </div>
+    </div>
   </footer>
+
+  <!-- Bootstrap 5.3 Bundle JS via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Site Interaction Script -->
+  <script src="script.js"></script>
 </body>
 </html>
